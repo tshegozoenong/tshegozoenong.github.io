@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meediology · 6-Month Case Study — Karter-Jade Rhodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blush: #F5E6E8;
+    --blush-mid: #EDD5D9;
+    --blush-dark: #D9BEC3;
+    --black: #1A1A1A;
+    --champagne: #C9A96E;
+    --champagne-light: #EEE0C8;
+    --white: #FFFFFF;
+    --hotpink: #FF0080;
+    --hotpink-faint: rgba(255,0,128,0.08);
+    --muted: #6B5B5E;
+    --body: #3A2E30;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0E8EA;
+    color: var(--black);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .deck {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ── SLIDE BASE ── */
+  .slide {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 0.5px solid var(--blush-dark);
+  }
+
+  .slide-inner { padding: 2.25rem 2.5rem; }
+
+  /* ── COVER ── */
+  .slide-cover {
+    background: var(--black);
+    padding: 3.5rem 2.5rem 2.5rem;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-accent {
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--hotpink);
+    opacity: 0.06;
+  }
+
+  .cover-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+    margin-bottom: 1.75rem;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+  }
+
+  .cover-title em {
+    color: var(--hotpink);
+    font-style: italic;
+  }
+
+  .cover-sub {
+    font-size: 13px;
+    color: #9E8A8D;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    max-width: 420px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    padding-top: 1.25rem;
+  }
+
+  .cover-author {
+    font-size: 11px;
+    color: var(--champagne);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cover-tag {
+    font-size: 10px;
+    padding: 5px 14px;
+    border: 0.5px solid rgba(255,0,128,0.4);
+    color: var(--hotpink);
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SLIDE HEADER ── */
+  .slide-num {
+    font-size: 10px;
+    color: var(--champagne);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+
+  .slide-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .slide-title em {
+    color: var(--hotpink);
+    font-style: italic;
+  }
+
+  .accent-bar {
+    width: 36px;
+    height: 1.5px;
+    background: var(--champagne);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── GRIDS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .four-col { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+
+  .divider {
+    height: 0.5px;
+    background: var(--blush-mid);
+    margin: 1.5rem 0;
+  }
+
+  .section-kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--champagne);
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-card {
+    background: var(--blush);
+    border-radius: 14px;
+    padding: 1.25rem 1rem;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .kpi-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .kpi-val span { font-size: 20px; color: var(--hotpink); }
+
+  .kpi-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── CHALLENGE ITEMS ── */
+  .challenge-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 1.1rem;
+    align-items: flex-start;
+  }
+
+  .challenge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hotpink);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .challenge-text {
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.65;
+  }
+
+  .challenge-text strong {
+    font-weight: 500;
+    color: var(--black);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+
+  /* ── PHASES ── */
+  .phase-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    margin-bottom: 1.5rem;
+    align-items: start;
+  }
+
+  .phase-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--champagne);
+    font-weight: 500;
+    padding-top: 3px;
+    line-height: 1.6;
+  }
+
+  .phase-content {
+    border-left: 0.5px solid var(--blush-mid);
+    padding-left: 16px;
+  }
+
+  .phase-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .phase-body {
+    font-size: 12.5px;
+    color: #5A4A4D;
+    line-height: 1.7;
+  }
+
+  /* ── RESULTS BARS ── */
+  .result-row { margin-bottom: 1.1rem; }
+
+  .result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .result-name {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .result-vals { font-size: 11px; }
+  .result-before { color: #C0AAAD; }
+  .result-after { color: var(--hotpink); font-weight: 500; margin-left: 10px; }
+
+  .result-track {
+    height: 3px;
+    background: var(--blush);
+    border-radius: 2px;
+  }
+
+  .result-fill {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--champagne), var(--hotpink));
+  }
+
+  /* ── LEARNINGS ── */
+  .learning-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 1.1rem;
+    align-items: flex-start;
+  }
+
+  .learning-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--champagne);
+    font-weight: 300;
+    flex-shrink: 0;
+    line-height: 1;
+    width: 22px;
+  }
+
+  .learning-text {
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.65;
+  }
+
+  /* ── TOOL CHIPS ── */
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tool-chip {
+    font-size: 11.5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--blush-dark);
+    color: var(--muted);
+    background: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── BODY TEXT ── */
+  .body-text {
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.7;
+  }
+
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── CLOSING ── */
+  .slide-closing {
+    background: var(--black);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-orb {
+    position: absolute;
+    bottom: -50px; left: -50px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--hotpink);
+    opacity: 0.05;
+  }
+
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 2rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .closing-quote em {
+    color: var(--hotpink);
+    font-style: normal;
+  }
+
+  .closing-name {
+    font-size: 12px;
+    color: var(--champagne);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .closing-role {
+    font-size: 11px;
+    color: #6B5B5E;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .cover-title { font-size: 36px; }
+    .four-col { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .phase-row { grid-template-columns: 1fr; gap: 6px; }
+    .slide-inner { padding: 1.5rem 1.25rem; }
+    .slide-cover { padding: 2rem 1.25rem 1.75rem; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .slide { break-inside: avoid; margin-bottom: 2rem; border: 0.5px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- COVER -->
+  <div class="slide slide-cover">
+    <div class="cover-accent"></div>
+    <div>
+      <p class="cover-eyebrow">Case Study · 6 Months</p>
+      <h1 class="cover-title">Meediology:<br>Zero to <em>Lead Gen.</em></h1>
+      <p class="cover-sub">Building LinkedIn presence and a measurable lead funnel for a B2B SaaS startup — 100% organic, 0€ ad spend, fully self-directed.</p>
+    </div>
+    <div class="cover-footer">
+      <span class="cover-author">Karter-Jade Rhodes &middot; Digital Marketing Lead</span>
+      <span class="cover-tag">Meediology &middot; NDA Mock Case Study</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 01 — OVERVIEW -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">01 &mdash; Overview</p>
+      <h2 class="slide-title">The <em>brief</em></h2>
+      <div class="accent-bar"></div>
+      <div class="two-col" style="margin-bottom:1.5rem">
+        <div>
+          <span class="section-kicker">Company</span>
+          <p class="body-text">Meediology — an early-stage B2B SaaS startup building cloud-based workflow tools for modern teams. No established digital presence at the start of this engagement.</p>
+        </div>
+        <div>
+          <span class="section-kicker">Role</span>
+          <p class="body-text">Sole Digital Marketing Lead — full ownership of brand identity, content strategy, LinkedIn presence, website copy, and SEO. No team. No handover. Built from zero.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="two-col">
+        <div>
+          <span class="section-kicker">Primary goal</span>
+          <p class="body-text">Build LinkedIn brand presence and convert audience trust into qualified inbound leads.</p>
+        </div>
+        <div>
+          <span class="section-kicker">Duration</span>
+          <p class="body-text">6 months of end-to-end strategy, execution, and analysis — fully self-directed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 02 — RESULTS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">02 &mdash; Results</p>
+      <h2 class="slide-title">What moved the <em>needle</em></h2>
+      <div class="accent-bar"></div>
+      <div class="four-col" style="margin-bottom:1.25rem">
+        <div class="kpi-card">
+          <span class="kpi-label">Follower growth</span>
+          <p class="kpi-val">+320<span>%</span></p>
+          <p class="kpi-desc">Organic LinkedIn follower growth</p>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Organic impressions</span>
+          <p class="kpi-val">12.4<span>K</span></p>
+          <p class="kpi-desc">Peak month impression volume</p>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Lead magnet conversions</span>
+          <p class="kpi-val">35<span>+</span></p>
+          <p class="kpi-desc">Demo page conversions from content</p>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Ad spend</span>
+          <p class="kpi-val">0<span>€</span></p>
+          <p class="kpi-desc">100% organic strategy</p>
+        </div>
+      </div>
+      <p class="note">✅ Senior stakeholder validation received from Team Principal and Operations Manager throughout the engagement.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 03 — PROBLEM -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">03 &mdash; Problem</p>
+      <h2 class="slide-title">Where we <em>started</em></h2>
+      <div class="accent-bar"></div>
+      <div class="challenge-item">
+        <div class="challenge-dot"></div>
+        <div class="challenge-text"><strong>No brand presence</strong>Fewer than 80 followers, no posting cadence, no defined brand voice or visual identity on LinkedIn.</div>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-dot"></div>
+        <div class="challenge-text"><strong>Weak discoverability</strong>Website copy and captions lacked SEO intent — the brand was invisible in organic search results.</div>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-dot"></div>
+        <div class="challenge-text"><strong>Product-led messaging</strong>Content spoke about features, not outcomes. Decision-makers weren't seeing their pain points reflected.</div>
+      </div>
+      <div class="challenge-item">
+        <div class="challenge-dot"></div>
+        <div class="challenge-text"><strong>No conversion pathway</strong>Social activity was completely disconnected from any lead generation mechanism — no CTAs, no funnel, no tracking.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 04 — STRATEGY -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">04 &mdash; Strategy</p>
+      <h2 class="slide-title">The <em>approach</em></h2>
+      <div class="accent-bar"></div>
+      <div class="phase-row">
+        <span class="phase-label">Phase 01<br>Months 1–2</span>
+        <div class="phase-content">
+          <p class="phase-title">Foundation — brand identity &amp; audit</p>
+          <p class="phase-body">Defined brand voice, ICP personas, and messaging hierarchy. Rebuilt the LinkedIn company page from scratch. Rewrote key website landing page copy with SEO intent. Established content pillars aligned to audience pain points rather than product features.</p>
+        </div>
+      </div>
+      <div class="phase-row">
+        <span class="phase-label">Phase 02<br>Months 2–4</span>
+        <div class="phase-content">
+          <p class="phase-title">Content engine — creation &amp; scheduling</p>
+          <p class="phase-body">Launched a consistent 3&times;/week posting cadence. Developed carousels, thought leadership posts, and long-form articles. Introduced cultural targeting hooks — F1, Premier League, Springboks — for audience relevance and SEO reach. Managed the full content calendar independently.</p>
+        </div>
+      </div>
+      <div class="phase-row">
+        <span class="phase-label">Phase 03<br>Months 4–6</span>
+        <div class="phase-content">
+          <p class="phase-title">Lead activation — analysis &amp; conversion</p>
+          <p class="phase-body">Used LinkedIn Analytics to identify and double down on carousels as the highest engagement format. Introduced lead magnet CTAs driving traffic to an optimised demo page. Tracked results and iterated strategy based on real performance data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 05 — CONTENT PERFORMANCE -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">05 &mdash; Content</p>
+      <h2 class="slide-title">What <em>performed</em></h2>
+      <div class="accent-bar"></div>
+      <div class="result-row">
+        <div class="result-top">
+          <span class="result-name">Carousels</span>
+          <span class="result-vals"><span class="result-before">Low initially</span><span class="result-after">Highest format — doubled down</span></span>
+        </div>
+        <div class="result-track"><div class="result-fill" style="width:92%"></div></div>
+      </div>
+      <div class="result-row">
+        <div class="result-top">
+          <span class="result-name">Articles</span>
+          <span class="result-vals"><span class="result-before">Steady</span><span class="result-after">Strong SEO + authority signal</span></span>
+        </div>
+        <div class="result-track"><div class="result-fill" style="width:75%"></div></div>
+      </div>
+      <div class="result-row">
+        <div class="result-top">
+          <span class="result-name">Cultural hooks (F1, EPL, Springboks)</span>
+          <span class="result-vals"><span class="result-before">Experimental</span><span class="result-after">High reach + relevance</span></span>
+        </div>
+        <div class="result-track"><div class="result-fill" style="width:84%"></div></div>
+      </div>
+      <div class="result-row">
+        <div class="result-top">
+          <span class="result-name">Thought leadership</span>
+          <span class="result-vals"><span class="result-before">Baseline</span><span class="result-after">Strong stakeholder engagement</span></span>
+        </div>
+        <div class="result-track"><div class="result-fill" style="width:68%"></div></div>
+      </div>
+      <div class="divider"></div>
+      <p class="note">Cultural targeting using trending topics (F1 season, Premier League fixtures, Springbok campaigns) was a self-developed tactic that drove above-average impressions by meeting audiences where their attention already was.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 06 — LEARNINGS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">06 &mdash; Learnings</p>
+      <h2 class="slide-title">What I <em>know now</em></h2>
+      <div class="accent-bar"></div>
+      <div class="learning-row">
+        <span class="learning-num">01</span>
+        <p class="learning-text">Consistency builds trust faster than virality. A reliable cadence signals credibility to both audiences and algorithms.</p>
+      </div>
+      <div class="learning-row">
+        <span class="learning-num">02</span>
+        <p class="learning-text">Pain-point framing outperforms feature announcements — always. Speak to the problem before the product.</p>
+      </div>
+      <div class="learning-row">
+        <span class="learning-num">03</span>
+        <p class="learning-text">Cultural intelligence is an underused SEO lever. Timely, relevant cultural hooks extended reach far beyond the core audience.</p>
+      </div>
+      <div class="learning-row">
+        <span class="learning-num">04</span>
+        <p class="learning-text">Format matters. Identifying carousels as the highest-performing format and doubling down was a data-driven decision that compounded results over time.</p>
+      </div>
+      <div class="learning-row">
+        <span class="learning-num">05</span>
+        <p class="learning-text">Sole ownership sharpens every skill simultaneously — strategy, copywriting, design, scheduling, analysis. There was no one else. That was the lesson.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 07 — TOOLS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">07 &mdash; Stack</p>
+      <h2 class="slide-title">Tools &amp; <em>workflow</em></h2>
+      <div class="accent-bar"></div>
+      <p class="body-text" style="margin-bottom:1.25rem">Full end-to-end workflow managed independently using the following stack:</p>
+      <div class="tools-wrap" style="margin-bottom:1.5rem">
+        <span class="tool-chip">LinkedIn Analytics</span>
+        <span class="tool-chip">Canva</span>
+        <span class="tool-chip">Notion (ideation)</span>
+        <span class="tool-chip">Later / Meta Business Suite</span>
+        <span class="tool-chip">Google Search Console</span>
+        <span class="tool-chip">AI tools (drafting)</span>
+        <span class="tool-chip">UTM + Google Analytics</span>
+      </div>
+      <div class="divider"></div>
+      <p class="note">AI tools were used to accelerate content ideation and drafting — all strategy, creative direction, cultural targeting, and performance decisions were made independently.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 08 — MY SPECIFIC CONTRIBUTIONS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">08 &mdash; Contributions</p>
+      <h2 class="slide-title">What I <em>delivered</em></h2>
+      <div class="accent-bar"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.25rem;">
+        <span style="background:var(--blush); padding:8px 14px; border-radius:12px; font-size:12px; color:var(--body);">✍️ All LinkedIn copy &amp; carousel scripts</span>
+        <span style="background:var(--blush); padding:8px 14px; border-radius:12px; font-size:12px; color:var(--body);">🎨 All visuals in Canva</span>
+        <span style="background:var(--blush); padding:8px 14px; border-radius:12px; font-size:12px; color:var(--body);">🔍 SEO keyword research &amp; website copy</span>
+        <span style="background:var(--blush); padding:8px 14px; border-radius:12px; font-size:12px; color:var(--body);">📊 UTM tracking &amp; performance analysis</span>
+        <span style="background:var(--blush); padding:8px 14px; border-radius:12px; font-size:12px; color:var(--body));">📅 Content calendar &amp; 3x/week cadence</span>
+        <span style="background:var(--blush); padding:8px 14px; border-radius:12px; font-size:12px; color:var(--body);">🧠 Cultural intelligence hooks (F1, EPL, Springboks)</span>
+      </div>
+      <p class="note">Every element of this project — from strategy to execution — was owned and delivered independently.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 09 — IN MY OWN WORDS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <p class="slide-num">09 &mdash; Reflection</p>
+      <h2 class="slide-title">In my own <em>words</em></h2>
+      <div class="accent-bar"></div>
+      <p class="body-text" style="font-style:italic; color:var(--body); line-height:1.8;">
+        “This project taught me that B2B SaaS marketing is not about features — it's about framing. Meediology's audience didn't care about 'cloud-based workflow tools.' They cared about saving time, reducing errors, and looking competent in front of their teams. Once I shifted the messaging to pain points and started using cultural hooks (F1, Premier League, Springboks) to meet them where their attention already was, the engagement took off — all without spending a single rand on ads.”
+      </p>
+      <div class="divider"></div>
+      <p style="font-size:12px; color:var(--muted); letter-spacing:0.06em;">— Karter-Jade Rhodes, Digital Marketing Lead</p>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="slide slide-closing">
+    <div class="closing-orb"></div>
+    <p class="closing-quote">"Strategy is nothing without <em>execution.</em><br>Execution is nothing without <em>intention.</em>"</p>
+    <p class="closing-name">Karter-Jade Rhodes</p>
+    <p class="closing-role">Digital Marketing Lead</p>
+  </div>
+
+</div>
+</body>
+</html>
